@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .profile-card {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+      width: 350px;
+      text-align: center;
+    }
+    .profile-pic {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 20px;
+      border: 3px solid #007bff;
+    }
+    h2 {
+      margin: 10px 0;
+      color: #007bff;
+    }
+    p {
+      color: #444;
+      margin: 5px 0;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+    .btn:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="profile-card">
+    <img src="https://via.placeholder.com/120" alt="Profile Picture" class="profile-pic">
+    <h2 id="username">User</h2>
+    <p><strong>Email:</strong> <span id="email">example@example.com</span></p>
+    <p><strong>Bio:</strong> Enthusiastic learner & developer </p>
+    <a href="login.html" class="btn">Logout</a>
+  </div>
+
+  <script>
+    // Load saved data
+    const storedUser = localStorage.getItem("username");
+    const storedEmail = localStorage.getItem("email");
+
+    if (storedUser) {
+      document.getElementById("username").textContent = storedUser;
+    }
+    if (storedEmail) {
+      document.getElementById("email").textContent = storedEmail;
+    }
+  </script>
+</body>
+</html>

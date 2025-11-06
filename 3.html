@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document Info Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    #output { margin-top: 10px; padding: 10px; border: 1px solid #ccc; }
+    #demo { margin-top: 10px; font-weight: bold; color: green; }
+    button { margin-right: 10px; padding: 6px 12px; }
+  </style>
+</head>
+<body>
+  
+  <h2 id="heading">Document Info Example</h2>
+  <p id="demo"></p>
+  <div id="output"></div>
+
+  <button id="infoBtn">Show Document Info</button>
+  <button id="dateBtn">Show Date</button>
+
+  <script>
+    const heading = document.querySelector("#heading");
+    const output = document.querySelector("#output");
+    const demo = document.querySelector("#demo");
+
+    // Show document info
+    document.querySelector("#infoBtn").addEventListener("click", () => {
+      heading.style.color = "blue"; // Different color this time
+      output.innerHTML = `
+        <strong>Title:</strong> ${document.title} <br>
+        <strong>URL:</strong> ${document.URL} <br>
+        <strong>Last Modified:</strong> ${document.lastModified}
+      `;
+    });
+
+    // Show current date
+    document.querySelector("#dateBtn").addEventListener("click", () => {
+      demo.textContent = new Date().toString();
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+<html lang="en">
+<body>
+  <script>
+class car{
+constructor(make,model,year){
+this.make = make;
+this.model = model;
+this.year = year;
+}
+getcarDetails(){
+return 'This is a  ${this.year} ${this.make} ${this.model}.';
+}setcarDetails(make,model,year)
+{
+this.make = make;
+this.model = model;
+this.year = year;
+}
+startEngine(){
+return '${this.make} ${this.model} engine started! ';
+  }
+}
+create objects (instances) from the Car class
+const mycar = new car("Toyota", "camry", 2023);
+const anothercar = new car("Honda", "Civic", 2022);
+document.write(mycar.getcarDetails()+"<br>");
+document.write(mycar.startEngine()+"<br>");
+anothercar.setcarDetails("xyz","xyz",2025);
+document.write(anothercar.getcarDetails()+"<br>");
+document.write(anothercar.startEngine()+"<br>");
+</script>
+</body>
+</html>

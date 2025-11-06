@@ -1,0 +1,38 @@
+<html lang="en">
+<body>
+    <h1>Vote Eligibility</h1>
+    <!-- Age: <input type="number" id="age"><br><br> -->
+    <button onclick="checkEligibility()">Check Eligibility</button>
+    <p id="result"></p>
+
+    <script>
+        function checkEligibility() {
+           const name=prompt("Enter your name");
+           const age=parseInt(prompt("Enter your age"));
+
+           if(name==null ||age==null || name.trim()=="" || isNaN(age)){
+            alert ("Please enter valid name and age");
+            return;
+           }
+           const  agenum = parseInt(age);
+           const eligible = agenum >= 18 ? "eligible" : "not eligible";
+
+           const tableHtml =`
+              <table border="1">
+                <tr>
+                 <th>Name</th>
+                 <th>Age</th>
+                 <th>Eligibility</th>
+                </tr>
+                <tr>
+                 <td>${name}</td>
+                 <td>${age}</td>
+                 <td>${eligible}</td>
+                </tr>
+              </table>
+           `;
+           document.getElementById("result").innerHTML = tableHtml;
+       }
+   </script>
+</body>
+</html>
